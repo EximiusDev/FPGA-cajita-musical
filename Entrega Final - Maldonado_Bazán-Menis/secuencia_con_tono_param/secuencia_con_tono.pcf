@@ -1,0 +1,6 @@
+set_io --warn-no-port bus_salida[0] 1 #-- output LED0
+set_io --warn-no-port bus_salida[1] 2 #-- output LED0
+set_io --warn-no-port bus_salida[2] 3 #-- output LED2
+#-- set_io --warn-no-port bus_salida[3] 4 #-- output LED3
+set_io --warn-no-port clk3 107 #-- output LED3
+set_io --warn-no-port clk 94 # input
