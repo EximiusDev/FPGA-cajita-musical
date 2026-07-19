@@ -1,6 +1,6 @@
 # Cajita Musical — FPGA
 
-FPGA-Cajita-Musical es un proyecto público desarrollado en una FPGA, con el objetivo de producir la canción 'Feliz Cumpleaños', generando las notas de la misma, para la asignatura 'Electrónica Digital'
+FPGA-Cajita-Musical es un proyecto público desarrollado en una FPGA, con el objetivo de producir la canción 'Feliz Cumpleaños', generando las notas de la misma, para la asignatura 'Electrónica Digital' (2024)
 
 ## Introducción Proyecto FPGA
 
@@ -22,6 +22,7 @@ El sistema se compone de tres módulos principales diseñados en Verilog, más u
 1. **Secuenciador de notas** — Un contador que recorre los 25 estados de la melodía. Cada estado tiene asociado un código de 3 bits (0 a 7) que selecciona la nota correspondiente mediante un codificador combinacional. Este código alimenta al generador de frecuencia y a los LEDs de visualización.
 
 2. **Generador de frecuencia** — Un contador con comparador que, a partir del reloj de 12 MHz de la FPGA, genera una señal cuadrada con la frecuencia deseada. El valor de comparación (divisor) se calcula como:
+   
    - `divisor = (frecuencia_reloj / (2 * frecuencia_nota))`
    - Se aplica una corrección empírica (ajuste manual) para compensar las características del buzzer, ya que la frecuencia real medida con la aplicación *Physics Toolbox Suite* difería de la teórica.
 
@@ -31,14 +32,14 @@ El módulo **top** (`top_cajita.v`) instancia estos tres bloques y conecta las s
 
 ## Tecnologías
 
-| Componente | Detalle |
-|---|---|
-| Lenguaje | Verilog HDL |
-| Plataforma | FPGA (sintetizado con herramientas open-source Apio / IceStorm) |
-| Diseño lógico | Contadores, comparadores, codificadores, flip‑flops tipo T |
-| Visualización | 3 LEDs para código de nota (binario), 1 LED para indicador de duración |
-| Salida de audio | Buzzer pasivo (zumbador) |
-| Verificación | GTKWave (simulación funcional), Physics Toolbox Suite (medición de frecuencia real) |
+| Componente      | Detalle                                                                             |
+| --------------- | ----------------------------------------------------------------------------------- |
+| Lenguaje        | Verilog HDL                                                                         |
+| Plataforma      | FPGA (sintetizado con herramientas open-source Apio / IceStorm)                     |
+| Diseño lógico   | Contadores, comparadores, codificadores, flip‑flops tipo T                          |
+| Visualización   | 3 LEDs para código de nota (binario), 1 LED para indicador de duración              |
+| Salida de audio | Buzzer pasivo (zumbador)                                                            |
+| Verificación    | GTKWave (simulación funcional), Physics Toolbox Suite (medición de frecuencia real) |
 
 
 
@@ -47,15 +48,15 @@ El módulo **top** (`top_cajita.v`) instancia estos tres bloques y conecta las s
 ## Datos de las notas (melodía "Feliz Cumpleaños")
 
 | Nota musical | Símbolo | Frecuencia (Hz) | Divisor teórico (12 MHz) | Divisor corregido (empírico) | Código (3 bits) |
-|--------------|---------|----------------|--------------------------|-------------------------------|-----------------|
-| +Do (agudo)  | +C      | 523.25         | 11466                    | 11466                         | 0               |
-| Do           | C       | 261.63         | 22933                    | 22933                         | 1               |
-| Re           | D       | 293.66         | 20431                    | 20431                         | 2               |
-| Mi           | E       | 329.63         | 18202                    | 18202                         | 3               |
-| Fa           | F       | 349.23         | 17180                    | 17180                         | 4               |
-| Sol          | G       | 392.00         | 15306                    | 15306                         | 5               |
-| La           | A       | 440.00         | 13636                    | 13636                         | 6               |
-| Si           | B       | 493.88         | 12148                    | 12148                         | 7               |
+| ------------ | ------- | --------------- | ------------------------ | ---------------------------- | --------------- |
+| +Do (agudo)  | +C      | 523.25          | 11466                    | 11466                        | 0               |
+| Do           | C       | 261.63          | 22933                    | 22933                        | 1               |
+| Re           | D       | 293.66          | 20431                    | 20431                        | 2               |
+| Mi           | E       | 329.63          | 18202                    | 18202                        | 3               |
+| Fa           | F       | 349.23          | 17180                    | 17180                        | 4               |
+| Sol          | G       | 392.00          | 15306                    | 15306                        | 5               |
+| La           | A       | 440.00          | 13636                    | 13636                        | 6               |
+| Si           | B       | 493.88          | 12148                    | 12148                        | 7               |
 
 *Nota:* Los divisores corregidos se obtuvieron midiendo la frecuencia real del buzzer con un smartphone y ajustando el divisor hasta que coincidiera con la nota deseada. La corrección fue necesaria debido a la respuesta no lineal del buzzer y a las tolerancias del oscilador de la FPGA.
 
@@ -74,8 +75,10 @@ El módulo **top** (`top_cajita.v`) instancia estos tres bloques y conecta las s
 ## ¿Cómo usar?
 
 1. Sintetizar el diseño con Apio/IceStorm:
+   
    ```bash
    apio build
+   ```
 
 2. Cargar en la FPGA:
    apio upload
